@@ -1,0 +1,33 @@
+title: 이타이 노트
+tagline: AI·엑셀·자동화, 직접 돌려 본 것만 적습니다
+description: 엑셀 보고서를 파이썬으로 바꾸고, AI 에이전트로 회사 일을 굴리면서 막혔던 곳과 풀린 방법을 적는 작업 노트.
+url: https://yechan1177.github.io
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+author:
+  name: 이타이
+permalink: /:year/:month/:slug/
+
+# 검색 등록 확인값(없으면 태그가 안 나옴)
+google_site_verification: ""
+naver_site_verification: ""
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+markdown: kramdown
+kramdown:
+  input: GFM
+highlighter: rouge
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude: [README.md, .gitignore]
