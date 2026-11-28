@@ -10,8 +10,8 @@ author:
 permalink: /:year/:month/:slug/
 
 # 검색 등록 확인값(없으면 태그가 안 나옴)
-google_site_verification: ""
-naver_site_verification: ""
+google_site_verification: "AiO_jiikLeoBRYFyOkQVRsm6AaNtw-qMWrVGm6EEK1U"
+naver_site_verification: "238e5e9d2463a0a962aa7b32d43408711653a33a"
 
 plugins:
   - jekyll-feed
