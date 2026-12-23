@@ -4,6 +4,7 @@ description: "지점마다 모양이 다른 엑셀을 합치고, 정리하고, �
 date: 2026-11-28 08:00:00 +0900
 tags: [엑셀, 파이썬, pandas, openpyxl]
 image: /assets/img/excel-report-python/report.png
+pin: true
 ---
 
 지점에서 엑셀 파일이 오면 열어서, 복사해서, 한 시트에 붙이고, 피벗을 다시 돌리는 일. 이걸 명령 한 줄로 바꾸는 과정을 실습 자료로 만들어서 깃허브에 올렸어요.

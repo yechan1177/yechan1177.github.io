@@ -1,0 +1,15 @@
+---
+layout: default
+title: 주제별로 보기
+permalink: /tags/
+description: 엑셀, 파이썬, Git Bash 처럼 주제별로 이타이 노트 글을 모아 둔 쪽이에요.
+---
+{%- assign tags = site.tags | sort -%}
+<div class="wrap"><div class="page">
+  <h1>주제별로 보기</h1>
+  <ul class="tag-index">{% for tag in tags %}<li><a href="#{{ tag[0] | slugify }}">{{ tag[0] }}</a></li>{% endfor %}</ul>
+  {% for tag in tags %}
+  <h2 class="sec" id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+  <ul class="tag-list">{% for post in tag[1] %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></a></li>{% endfor %}</ul>
+  {% endfor %}
+</div></div>

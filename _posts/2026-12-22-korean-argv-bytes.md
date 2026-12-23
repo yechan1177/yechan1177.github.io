@@ -2,7 +2,7 @@
 title: "Git Bash 에서 넘긴 한글 인자, 깨진 줄 알았는데 바이트를 찍어 보니 멀쩡했어요"
 description: "Windows Git Bash 에서 파이썬과 node 로 한글 인자를 넘겼더니 터미널에는 물음표 덩어리가 찍혔어요. 같은 값을 hex 로 찍어 보니 UTF-8 그대로 들어와 있었고, 깨진 건 출력 쪽이었습니다."
 date: 2026-12-21 18:00:00 +0900
-tags: [Git Bash, Windows, 파이썬, UTF-8]
+tags: [Git Bash, 윈도우, 파이썬, UTF-8]
 image: /assets/img/korean-argv-bytes/term.png
 hook_alt: 터미널엔 물음표 덩어리가 찍혔는데 hex 는 ec9b90 으로 시작했어요 / 한글 지시문을 매번 파일로 돌려 넘기고 있었어요 / Git Bash 에서 넘긴 한글은 어디서 깨지는 걸까요
 ---

@@ -1,0 +1,9 @@
+{%- assign chars = include.post.content | strip_html | strip_newlines | size -%}
+<li><a href="{{ include.post.url | relative_url }}">
+  <span class="shot">{% if include.post.image %}<img src="{{ include.post.image | relative_url }}" alt="" loading="lazy">{% endif %}</span>
+  <div class="row-text">
+    <{{ include.h }}>{{ include.post.title }}</{{ include.h }}>
+    <p>{{ include.post.description }}</p>
+    <span class="when"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time> · 읽는 데 {{ chars | divided_by: 500 | plus: 1 }}분</span>
+  </div>
+</a></li>

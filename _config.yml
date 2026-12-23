@@ -1,5 +1,5 @@
 title: 이타이 노트
-tagline: AI·엑셀·자동화, 직접 돌려 본 것만 적습니다
+tagline: 직접 돌려 본 엑셀·파이썬·AI 자동화 기록
 description: 엑셀 보고서를 파이썬으로 바꾸고, AI 에이전트로 회사 일을 굴리면서 막혔던 곳과 풀린 방법을 적는 작업 노트.
 url: https://yechan1177.github.io
 baseurl: ""
@@ -7,6 +7,8 @@ lang: ko
 timezone: Asia/Seoul
 author:
   name: 이타이
+  url: https://yechan1177.github.io/about/
+logo: /assets/img/icon-512.png
 permalink: /:year/:month/:slug/
 
 # 검색 등록 확인값(없으면 태그가 안 나옴)
@@ -27,6 +29,8 @@ feed:
   path: feed.xml
 
 defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/og.png }
   - scope: { path: "", type: posts }
     values: { layout: post }
 

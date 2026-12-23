@@ -1,20 +1,21 @@
 ---
 layout: default
+title: 직접 돌려 본 엑셀·파이썬·AI 자동화 기록
 ---
-<section class="intro">
-  <h1>{{ site.tagline }}</h1>
-  <p>{{ site.description }} <a href="{{ '/about/' | relative_url }}">누가 쓰나요</a></p>
-</section>
-<ul class="posts">
-{% for post in site.posts %}
-  <li>
-    <a href="{{ post.url | relative_url }}">
-      <h2>{{ post.title }}</h2>
-      <p>{{ post.description }}</p>
-    </a>
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-  </li>
-{% else %}
-  <li class="empty">첫 글을 쓰는 중입니다. RSS 를 걸어 두면 올라올 때 받아 볼 수 있어요.</li>
-{% endfor %}
-</ul>
+{%- assign lead = site.posts | where: "pin", true | first -%}
+{%- unless lead -%}{%- assign lead = site.posts | first -%}{%- endunless -%}
+<section class="band"><div class="wrap">
+  <h1>회사 엑셀을 파이썬으로 바꾸다<br>막힌 곳을 적어 둬요</h1>
+  <p>AI 에이전트한테 일을 맡겨 본 이야기도 있어요. 명령이랑 화면은 글 쓴 날 직접 돌려서 찍은 거예요.</p>
+  <ul class="topics" aria-label="주제">
+  {% for tag in site.tags %}{% if tag[1].size > 1 %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugify }}">{{ tag[0] }}</a></li>{% endif %}{% endfor %}
+  </ul>
+  <a class="lead" href="{{ lead.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ lead.image | relative_url }}" alt="" width="2052" height="622" fetchpriority="high"></a>
+</div></section>
+<div class="wrap">
+  <div class="lead-text"><a href="{{ lead.url | relative_url }}"><h2>{{ lead.title }}</h2></a><p>{{ lead.description }}</p></div>
+  <h2 class="sec">새 글</h2>
+  <ul class="posts">
+  {% for post in site.posts %}{% unless post.url == lead.url %}{% include post-row.html post=post h="h3" %}{% endunless %}{% endfor %}
+  </ul>
+</div>

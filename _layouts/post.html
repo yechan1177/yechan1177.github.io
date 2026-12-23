@@ -1,16 +1,42 @@
 ---
 layout: default
 ---
-<article class="post">
+{%- assign chars = content | strip_html | strip_newlines | size -%}
+<div class="wrap"><article class="page">
   <header>
     <h1>{{ page.title }}</h1>
-    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>{% for tag in page.tags %} · {{ tag }}{% endfor %}</p>
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time><span>읽는 데 {{ chars | divided_by: 500 | plus: 1 }}분</span>{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</p>
   </header>
   <div class="prose">
 {{ content }}
   </div>
-</article>
-<nav class="pager" aria-label="앞뒤 글">
-  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-  {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title }}</a>{% endif %}
-</nav>
+  <div class="by">
+    <img src="{{ '/assets/img/favicon.svg' | relative_url }}" alt="" width="48" height="48">
+    <p><b>{{ site.author.name }}</b><br>낮에는 엑셀 보고서를 파이썬으로 바꾸고 남는 시간에는 AI 에이전트한테 일을 맡겨 봐요. <a href="{{ '/about/' | relative_url }}">더 보기</a></p>
+  </div>
+{%- assign seen = page.url | append: "|" -%}
+{%- assign left = 3 -%}
+{%- capture same -%}
+{%- for p in site.posts -%}
+  {%- if left == 0 -%}{%- break -%}{%- endif -%}
+  {%- if seen contains p.url -%}{%- continue -%}{%- endif -%}
+  {%- assign hit = false -%}
+  {%- for t in p.tags -%}{%- if page.tags contains t -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+  {%- if hit -%}{% include post-row.html post=p h="h3" %}{%- assign left = left | minus: 1 -%}{%- assign seen = seen | append: p.url | append: "|" -%}{%- endif -%}
+{%- endfor -%}
+{%- for p in site.posts -%}
+  {%- if left == 0 -%}{%- break -%}{%- endif -%}
+  {%- if seen contains p.url -%}{%- continue -%}{%- endif -%}
+  {% include post-row.html post=p h="h3" %}{%- assign left = left | minus: 1 -%}
+{%- endfor -%}
+{%- endcapture -%}
+  <section aria-labelledby="more"><h2 class="sec" id="more">이어서 볼 글</h2><ul class="posts">{{ same }}</ul></section>
+  <nav class="pager" aria-label="앞뒤 글">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article></div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.title | jsonify }},"item":{{ '/' | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}
+</script>
+<script src="{{ '/assets/js/post.js' | relative_url }}" defer></script>

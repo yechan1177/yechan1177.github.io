@@ -2,9 +2,11 @@
 layout: default
 title: 소개
 permalink: /about/
+seo:
+  type: AboutPage
 description: 이타이 노트를 쓰는 사람과 여기 올라오는 글의 기준.
 ---
-<article class="post">
+<div class="wrap"><article class="page">
 <header><h1>누가 쓰나요</h1></header>
 <div class="prose" markdown="1">
 
@@ -26,4 +28,4 @@ description: 이타이 노트를 쓰는 사람과 여기 올라오는 글의 기
 - 엑셀 보고서 자동화 실습 자료 [excel-report-python](https://github.com/yechan1177/excel-report-python)
 
 </div>
-</article>
+</article></div>
