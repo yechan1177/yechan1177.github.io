@@ -70,7 +70,7 @@ h=$(TZ=KST-9 date +%H)
 
 한국은 서머타임이 없어서 이 한 줄이면 끝나요. 서머타임이 있는 지역은 바뀌는 날짜 규칙까지 적어야 해서 저는 그럴 때 아래 방법을 씁니다.
 
-### node 에 물어보기
+### node 로 시각 뽑기
 
 ```console
 $ node -e "console.log(new Date().toLocaleString('sv-SE',{timeZone:'Asia/Seoul'}))"
