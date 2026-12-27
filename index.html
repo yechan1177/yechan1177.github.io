@@ -1,12 +1,12 @@
 ---
 layout: default
-title: 직접 돌려 본 엑셀·파이썬·AI 자동화 기록
+title: 엑셀·파이썬·AI 자동화 기록
 ---
 {%- assign lead = site.posts | where: "pin", true | first -%}
 {%- unless lead -%}{%- assign lead = site.posts | first -%}{%- endunless -%}
 <section class="band"><div class="wrap">
-  <h1>회사 엑셀을 파이썬으로 바꾸다<br>막힌 곳을 적어 둬요</h1>
-  <p>AI 에이전트한테 일을 맡겨 본 이야기도 있어요. 명령이랑 화면은 글 쓴 날 직접 돌려서 찍은 거예요.</p>
+  <h1>회사 엑셀 보고서를 파이썬으로 바꾸다<br>만난 오류와 푼 방법을 적어요</h1>
+  <p>AI 에이전트에게 일을 시키다 생긴 일도 같이 올려요.</p>
   <ul class="topics" aria-label="주제">
   {% for tag in site.tags %}{% if tag[1].size > 1 %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugify }}">{{ tag[0] }}</a></li>{% endif %}{% endfor %}
   </ul>
